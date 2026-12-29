@@ -1,9 +1,14 @@
 
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
       "source": "/",
       "destination": "/leader/index.html"
+    },
+    {
+      "source": "/leader/:path*",
+      "destination": "/leader/:path*"
     }
   ]
 }
