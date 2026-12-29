@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Follower | Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="setupOverlay" class="setup-overlay hidden"></div>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="logo">Task Manager</div>
+      <nav class="nav">
+        <button class="nav-btn active" data-page="dash">Dashboard</button>
+        <button class="nav-btn" data-page="tasks">My tasks</button>
+      </nav>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <h1 id="pageTitle">Dashboard</h1>
+        <div class="top-right">
+          <span class="mode-pill" id="modeBadge">Demo Mode</span>
+          <div class="user-badge">
+            <span id="myAvatar" class="avatar"></span>
+            <select id="who" aria-label="Follower"></select>
+          </div>
+          <button class="btn secondary-btn small-btn" id="editMyProfile">My profile</button>
+          <button class="btn secondary-btn small-btn" id="changeModeBtn">Mode</button>
+          <div class="switch" id="roleSwitch">
+            <a href="../leader/index.html">Leader</a>
+            <a href="../follower/index.html" class="active">Follower</a>
+          </div>
+        </div>
+      </header>
+      <section class="page active" id="dash">
+        <div class="stats-grid">
+          <div class="stat-box"><span class="stat-label">Assigned</span><span class="stat-value">0</span></div>
+          <div class="stat-box"><span class="stat-label">Completed</span><span class="stat-value">0</span></div>
+          <div class="stat-box"><span class="stat-label">Pending</span><span class="stat-value">0</span></div>
+          <div class="stat-box"><span class="stat-label">Missed</span><span class="stat-value">0</span></div>
+        </div>
+        <div class="last-panel">
+          <div class="panel-header"><h3>Latest tasks</h3></div>
+          <div class="scrollable-list"><div id="recent" class="submission-list"></div></div>
+        </div>
+      </section>
+      <section class="page" id="tasks">
+        <div class="section-header">
+          <div class="filter-tabs">
+            <button class="tab-btn active" data-filter="all">All</button>
+            <button class="tab-btn" data-filter="pending">Pending</button>
+            <button class="tab-btn" data-filter="completed">Completed</button>
+            <button class="tab-btn" data-filter="missed">Missed</button>
+          </div>
+          <div class="toolbar"><input type="search" id="search" placeholder="Search tasks" aria-label="Search tasks"></div>
+        </div>
+        <div class="board-column grow">
+          <div class="panel-header"><h3>My tasks</h3></div>
+          <div class="scrollable-list"><div id="mine" class="submission-list"></div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" popover="manual" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
