@@ -3,27 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Leader | Task Manager</title>
+  <title>Leader | Task Flow</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div id="setupOverlay" class="setup-overlay hidden"></div>
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
   <div class="layout">
     <aside class="sidebar">
-      <div class="logo">Task Manager</div>
+      <div class="logo">Task Flow</div>
       <nav class="nav">
         <button class="nav-btn active" data-page="dash">Dashboard</button>
         <button class="nav-btn" data-page="tasks">Tasks</button>
         <button class="nav-btn" data-page="workload">Workload</button>
         <button class="nav-btn" data-page="reminders">Deadline Reminder <span class="nav-count hidden" id="remCount">0</span></button>
+        <button class="nav-btn" data-page="poll">Poll</button>
+        <button class="nav-btn" data-page="quiz" id="quizNavBtn">Quiz</button>
+        <button class="nav-btn" data-page="grades" id="gradesNavBtn">Grades</button>
+        <button class="nav-btn" data-page="groupchat">Group Chat</button>
+        <button class="nav-btn" data-page="files">File Repository</button>
+        <button class="nav-btn" data-page="meetings">Meetings</button>
+        <button class="nav-btn" data-page="announcements">Announcements</button>
+        <button class="nav-btn logout-btn" id="logoutBtn">Logout</button>
       </nav>
     </aside>
     <main class="main">
       <header class="topbar">
-        <h1 id="pageTitle">Dashboard</h1>
+        <div style="display:flex;align-items:center;gap:10px"><button type="button" class="hamburger-btn" id="menuToggle" aria-label="Toggle Menu">&#9776;</button><h1 id="pageTitle">Dashboard</h1></div>
         <div class="top-right">
-          <span class="mode-pill" id="modeBadge">Demo Mode</span>
-          <button class="btn secondary-btn small-btn" id="editMyProfile">My profile</button>
+          <div class="user-badge" id="leaderBadge" title="Open Manager Profile" style="cursor:pointer"></div>
+          <button class="btn secondary-btn small-btn" id="exportExcelBtn">Export Excel</button>
           <button class="btn secondary-btn small-btn" id="changeModeBtn">Mode</button>
           <div class="switch" id="roleSwitch">
             <a href="../leader/index.html" class="active">Leader</a>
@@ -39,10 +48,7 @@
           <div class="stat-box"><span class="stat-label">Followers</span><span class="stat-value">0</span></div>
         </div>
         <div class="last-panel" style="flex:0 0 auto">
-          <div class="panel-header">
-            <h3>Teams &amp; Groups</h3>
-            <button class="btn secondary-btn small-btn" id="createTeamBtn">Create team / group</button>
-          </div>
+          <div class="panel-header"><h3>Teams &amp; Groups</h3><button class="btn primary-btn small-btn" id="createTeamBtn">Create team / group</button></div>
           <div class="teams-grid" id="teamsGrid"></div>
         </div>
         <div class="last-panel">
@@ -50,12 +56,7 @@
             <h3>All tasks</h3>
             <div class="toolbar">
               <input type="search" id="search" placeholder="Search tasks" aria-label="Search tasks">
-              <select id="priority" aria-label="Priority">
-                <option value="">All priorities</option>
-                <option>High</option>
-                <option>Medium</option>
-                <option>Low</option>
-              </select>
+              <select id="priority" aria-label="Priority"><option value="">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select>
               <button class="btn primary-btn" id="create">Create task</button>
             </div>
           </div>
@@ -63,43 +64,66 @@
         </div>
       </section>
       <section class="page" id="tasks">
-        <div class="section-header">
-          <h3>Followers</h3>
-          <button class="btn secondary-btn" id="addPerson">Add follower</button>
-        </div>
+        <div class="section-header"><h3>People &amp; Roles</h3><button class="btn secondary-btn" id="addPerson">Add person</button></div>
         <div class="students-row" id="people"></div>
         <div class="task-board-split">
-          <div class="board-column">
-            <div class="panel-header"><h3>Tasks to be completed</h3></div>
-            <div class="scrollable-list"><div id="board" class="submission-list"></div></div>
-          </div>
-          <div class="board-column">
-            <div class="panel-header"><h3>Task history</h3></div>
-            <div class="scrollable-list"><div id="subs" class="submission-list"></div></div>
-          </div>
+          <div class="board-column"><div class="panel-header"><h3>Tasks to be completed</h3></div><div class="scrollable-list"><div id="board" class="submission-list"></div></div></div>
+          <div class="board-column"><div class="panel-header"><h3>Task history</h3></div><div class="scrollable-list"><div id="subs" class="submission-list"></div></div></div>
         </div>
       </section>
       <section class="page" id="workload">
-        <div class="section-header">
-          <h3>Workload balancer</h3>
-          <span class="item-meta">Click any worker to see their pending tasks, completed count, and due dates</span>
-        </div>
-        <div class="last-panel">
-          <div class="scrollable-list">
-            <div id="workloadGrid" class="workload-grid"></div>
-          </div>
-        </div>
+        <div class="section-header"><h3>Workload balancer</h3></div>
+        <div class="last-panel"><div class="scrollable-list"><div id="workloadGrid" class="workload-grid"></div></div></div>
       </section>
       <section class="page" id="reminders">
-        <div class="section-header">
-          <h3>Deadline Reminder</h3>
-          <span class="item-meta">Alerts for tasks due tomorrow not yet completed today, and within 6h, 4h, 2h, and 1h of the deadline</span>
+        <div class="section-header"><h3>Deadline Reminder</h3></div>
+        <div class="last-panel"><div class="scrollable-list"><div id="remindersList" class="submission-list"></div></div></div>
+      </section>
+      <section class="page" id="poll">
+        <div class="section-header"><h3>Polls (All Categories)</h3><button class="btn primary-btn" id="createPollBtn">Create poll</button></div>
+        <div class="last-panel"><div class="scrollable-list"><div id="pollsList" class="submission-list"></div></div></div>
+      </section>
+      <section class="page" id="quiz">
+        <div class="section-header"><h3>MCQ Quizzes</h3><button class="btn primary-btn" id="createQuizBtn">Create quiz title</button></div>
+        <div class="last-panel"><div class="scrollable-list"><div id="quizList" class="submission-list"></div></div></div>
+      </section>
+      <section class="page" id="grades">
+        <div class="section-header"><h3>Student Grades</h3></div>
+        <div class="last-panel"><div class="scrollable-list"><div id="gradesList" class="submission-list"></div></div></div>
+      </section>
+      <section class="page" id="groupchat">
+        <div class="section-header"><h3>Group Chat</h3></div>
+        <div class="chat-box">
+          <div class="chat-messages" id="groupChatMsgs"></div>
+          <form class="chat-form" id="groupChatForm"><input name="msg" placeholder="Message the group..." required><button class="btn primary-btn">Send</button></form>
         </div>
-        <div class="last-panel">
-          <div class="scrollable-list">
-            <div id="remindersList" class="submission-list"></div>
+      </section>
+      <section class="page" id="files">
+        <div class="section-header">
+          <h3>File Repository</h3>
+          <div class="toolbar">
+            <a class="btn secondary-btn" href="https://drive.google.com/drive/folders/1OMQKSq82f7a5qY1sjoWF_TfT6Z5eayc-?usp=sharing" target="_blank" rel="noopener">Open Google Drive</a>
+            <button class="btn primary-btn" id="exportFilesBtn">Report &amp; Export CSV</button>
           </div>
         </div>
+        <div class="last-panel"><div class="scrollable-list"><div id="repoList" class="submission-list"></div></div></div>
+      </section>
+      <section class="page" id="meetings">
+        <div class="section-header">
+          <h3>Meetings &amp; Calendar</h3>
+          <div class="toolbar">
+            <button class="btn secondary-btn small-btn" id="prevMonthBtn">Prev</button>
+            <select id="monthSelect" style="width:150px"></select>
+            <button class="btn secondary-btn small-btn" id="nextMonthBtn">Next</button>
+            <button class="btn primary-btn" id="addMeetingBtn">Create meeting</button>
+          </div>
+        </div>
+        <div class="detail-box"><strong id="calMonthTitle"></strong><div class="cal-grid" id="meetingCal"></div></div>
+        <div class="last-panel"><div class="scrollable-list"><div id="meetingsList" class="submission-list"></div></div></div>
+      </section>
+      <section class="page" id="announcements">
+        <div class="section-header"><h3>Announcements</h3><button class="btn primary-btn" id="addAnnBtn">Post announcement</button></div>
+        <div class="last-panel"><div class="scrollable-list"><div id="annList" class="submission-list"></div></div></div>
       </section>
     </main>
   </div>
