@@ -252,3 +252,5 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, tex
 .cal-day { cursor: pointer; transition: background 0.15s, border-color 0.15s; }
 .cal-day:hover { background: var(--primary-soft); border-color: var(--bronze); }
 .cal-day.selected { background: var(--primary-soft); border: 2px solid var(--slate); }
+
+.text-preview { white-space: pre-wrap; max-height: 420px; overflow: auto; }
