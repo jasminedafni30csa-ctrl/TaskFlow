@@ -1,9 +1,21 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "redirects": [
-    { "source": "/", "destination": "/leader/index.html", "permanent": false }
-  ],
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index.py" }
+    {
+      "source": "/",
+      "destination": "/leader/index.html"
+    },
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/leader/:path*",
+      "destination": "/leader/:path*"
+    },
+    {
+      "source": "/follower/:path*",
+      "destination": "/follower/:path*"
+    }
   ]
 }

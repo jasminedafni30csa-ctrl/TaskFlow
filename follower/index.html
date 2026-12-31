@@ -22,6 +22,7 @@
         <button class="nav-btn" data-page="files">File Repository</button>
         <button class="nav-btn" data-page="meetings">Meetings</button>
         <button class="nav-btn" data-page="announcements">Announcements</button>
+        <button class="nav-btn" id="myProfileNavBtn">My Profile</button>
         <button class="nav-btn logout-btn" id="logoutBtn">Logout</button>
       </nav>
     </aside>
@@ -33,6 +34,8 @@
             <img id="myAvatar" class="avatar" alt="Avatar" title="Open My Profile" style="cursor:pointer">
             <select id="who" aria-label="Person"></select>
           </div>
+          <button class="btn secondary-btn small-btn" id="editMyProfileBtn">My Profile</button>
+          <button class="btn secondary-btn small-btn" id="changeModeBtn">Mode</button>
           <div class="switch" id="roleSwitch">
             <a href="../leader/index.html">Leader</a>
             <a href="../follower/index.html" class="active">Follower</a>
@@ -75,9 +78,8 @@
         <div class="section-header">
           <h3>File Repository</h3>
           <div class="toolbar">
-            <button class="btn primary-btn" id="exportFilesBtn">Export JSON</button>
-            <input type="file" id="repoUpload" multiple hidden>
-            <button class="btn primary-btn" id="uploadFilesBtn">Upload files</button>
+            <a class="btn secondary-btn" href="https://drive.google.com/drive/folders/1OMQKSq82f7a5qY1sjoWF_TfT6Z5eayc-?usp=sharing" target="_blank" rel="noopener">Open Google Drive</a>
+            <button class="btn primary-btn" id="exportFilesBtn">Report &amp; Export CSV</button>
           </div>
         </div>
         <div class="last-panel"><div class="scrollable-list"><div id="repoList" class="submission-list"></div></div></div>
@@ -98,8 +100,6 @@
     </main>
   </div>
   <div id="toast" popover="manual" role="status"></div>
-  <script src="../shared/seed.js"></script>
-  <script src="../shared/common.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
